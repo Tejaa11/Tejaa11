@@ -28,6 +28,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check contribution renderer
+        run: python3 -m unittest discover -s tests -v
+
       - name: Generate snake game SVG
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
@@ -41,29 +44,54 @@ jobs:
         uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&hide_border=true&disable_animations=true
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&bg_color=0b1220&title_color=66d9ef&text_color=ecf4fc&icon_color=b7ed86&hide_border=true&disable_animations=true
           path: dist/github-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           core_version: "2.2.0"
           fail_on_error: "true"
 
-      - name: Validate generated SVGs
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          from xml.etree import ElementTree
+      - name: Generate light GitHub stats
+        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&bg_color=f3f7fa&title_color=087d91&text_color=122c42&icon_color=466e17&hide_border=true&disable_animations=true
+          path: dist/github-stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: "2.2.0"
+          fail_on_error: "true"
 
-          for name in (
-              "github-contribution-grid-snake.svg",
-              "github-contribution-grid-snake-dark.svg",
-              "github-stats.svg",
-          ):
-              path = Path("dist") / name
-              root = ElementTree.parse(path).getroot()
-              if root.tag != "{http://www.w3.org/2000/svg}svg":
-                  raise ValueError(f"{path} is not an SVG image")
-              print(f"Validated {path} ({path.stat().st_size} bytes)")
-          PY
+      - name: Generate dark language card
+        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&card_width=360&bg_color=0b1220&title_color=66d9ef&text_color=ecf4fc&hide_border=true&disable_animations=true
+          path: dist/top-languages-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: "2.2.0"
+          fail_on_error: "true"
+
+      - name: Generate light language card
+        uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2.1.0
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&card_width=360&bg_color=f3f7fa&title_color=087d91&text_color=122c42&hide_border=true&disable_animations=true
+          path: dist/top-languages-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: "2.2.0"
+          fail_on_error: "true"
+
+      - name: Fetch contribution calendar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f query='query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount date weekday } } } } } }' -f login="$PROFILE_USER" > "$RUNNER_TEMP/calendar.json"
+
+      - name: Render contribution landscapes
+        run: python3 scripts/build_calendar.py "$RUNNER_TEMP/calendar.json"
+
+      - name: Validate generated and static SVGs
+        run: python3 scripts/validate_assets.py
 
       - name: Save generated assets for review and publishing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -97,7 +125,7 @@ jobs:
           cp generated/*.svg .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg github-stats.svg
+          git add -- github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg github-stats.svg github-stats-light.svg top-languages-dark.svg top-languages-light.svg contributions-3d-dark.svg contributions-3d-light.svg
           if git diff --cached --quiet; then
             echo "Profile assets are already up to date."
             exit 0

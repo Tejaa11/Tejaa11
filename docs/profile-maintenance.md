@@ -1,21 +1,40 @@
 # Profile maintenance
 
-`README.md` is the public profile. `terminal.svg` is the terminal header; edit its text directly to update the introduction.
+`README.md` is the public profile. Project descriptions stay in Markdown so they remain selectable and readable if an image is unavailable.
+
+## Visual assets
+
+Run `python3 scripts/build_assets.py` to rebuild the original SVG headers, project illustrations, and technology/contact badges in `assets/`. This uses only Python's standard library. The desktop and mobile headers each have light/dark versions; README picture sources select the appropriate one. Header motion respects reduced-motion preferences. The previous `terminal.svg` remains available for existing links.
+
+Edit colors in `PALETTES`, project illustration titles in `PROJECTS`, and badge labels in `BADGES` inside `scripts/build_assets.py`. Rebuild and inspect changes before committing. The README contains the corresponding contact and repository link targets.
 
 ## Generated images
 
-The **Update Profile Assets** workflow (`.github/workflows/snake.yml`) generates light and dark contribution snakes and a GitHub stats card. The card uses public statistics through the automatic `GITHUB_TOKEN`; no personal access token or external hosting is needed.
+The **Update Profile Assets** workflow (`.github/workflows/snake.yml`) runs daily at 00:17 UTC (05:47 IST), on pushes to `main`, on pull requests, and manually. It generates eight SVGs:
 
-The stats card has animations disabled so its text is visible in static SVG previews. The contribution snake remains animated. Actions are pinned to reviewed commits and the stats renderer to an exact version; update these pins deliberately and verify the generated artifacts when upgrading.
+- Light and dark contribution snakes.
+- Light and dark public GitHub statistics.
+- Light and dark public repository language distributions.
+- Light and dark isometric contribution calendars.
 
-The workflow runs daily at 00:17 UTC (05:47 IST), on pushes to `main`, and manually from the Actions tab. Pull requests generate and validate images for review without publishing them. Download the `profile-assets` artifact from a successful run to preview all three SVGs.
+Statistics and language cards have animations disabled for readable static previews. The calendar comes directly from GitHub's contribution calendar, with one column per day and a logarithmic height scale to keep quiet days and busy days visible together. Dates, daily values, totals, and active-day counts are included in SVG titles and labels. This is a visualization of GitHub activity, rather than a score of engineering ability.
 
-Only successful runs on `main` publish to the existing `output` branch. Publishing uses a normal Git push and preserves branch history and other files. The README loads images from that branch, so a failed generation leaves the last successful images available. Keep the `output` branch in place.
+`scripts/build_calendar.py` only renders JSON. The workflow fetches the calendar separately with GitHub CLI, using the automatic `GITHUB_TOKEN`. No personal access token or external image hosting is required. To render locally, save this query's response to a JSON file:
 
-To refresh manually, open **Actions → Update Profile Assets → Run workflow**, select `main`, and run it. Check both the `generate` and `publish` jobs. GitHub's image cache can take time to show a newly published image.
+```sh
+gh api graphql -f query='query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount date weekday } } } } } }' -f login=Tejaa11 > /tmp/calendar.json
+python3 scripts/build_calendar.py /tmp/calendar.json
+python3 -m unittest discover -s tests -v
+```
 
-If publishing fails with HTTP 403, check that repository or organization policies allow the workflow's explicit `contents: write` permission and that branch rules allow the Actions bot to update `output`. The generation job only needs read access. The workflow does not force-push.
+All eight generated images and static SVGs must pass validation before artifact upload. A failed generation blocks publishing and leaves the last successful images available. Pull requests generate review artifacts without publishing. Download `profile-assets` from a successful run to inspect them.
 
-## Project links
+Only successful runs on `main` publish to the existing `output` branch. Publishing uses a normal Git push, stages the eight named image paths, and preserves branch history and unrelated files. Keep the `output` branch in place. Generation has read-only repository access and no persisted Git credentials; only publishing has `contents: write`. Direct actions are pinned to reviewed commits and the stats renderer to version 2.2.0. Update pins deliberately and inspect artifacts after upgrades.
 
-Stockroom and Student Admin Dashboard are marked in progress until public repository URLs and accurate descriptions are available. Replace those lines when ready. Demo and live links are maintained by the project teams; LinkedIn can block automated link checks even when a link works in a browser.
+To refresh, open **Actions → Update Profile Assets → Run workflow**, select `main`, and run it. Check both `generate` and `publish`. GitHub's image cache can take time to reflect a newly published image. If publishing fails with HTTP 403, inspect repository/organization policies and branch rules before changing permissions. Do not assume a force-push or broader token is needed.
+
+## Content and project evidence
+
+VIGIL and LifeLens are team projects. The profile distinguishes Tejas's contribution from the overall project stack. Scan Notes and Field Notes are learning projects whose READMEs describe reproduction steps, limitations, and AI assistance. Keep these distinctions when updating copy. The LifeLens result and NEX-CELL role come from the existing profile; confirm any change with Tejas.
+
+Pranati remains work in progress. Stockroom and Student Admin Dashboard stay in a collapsed progress section until public URLs and accurate descriptions are available. Do not publish private repository details or invent live/demo links. LinkedIn can block automated checks even when its URL works in a browser.
