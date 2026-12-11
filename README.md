@@ -131,16 +131,16 @@ Working through [DSA in C++](https://github.com/Tejaa11/DSA), experimenting with
 A year of GitHub activity, drawn as an isometric landscape. Each column's height represents that day's contribution count.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/contributions-3d-dark.svg">
-  <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/contributions-3d-light.svg" alt="Tejas's GitHub contribution calendar rendered as a 3D landscape; taller columns mean more daily contributions" width="960">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/contributions-3d-dark.svg?v=2">
+  <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/contributions-3d-light.svg?v=2" alt="Tejas's GitHub contribution calendar rendered as a 3D landscape; taller columns mean more daily contributions" width="960">
 </picture>
 
 <details>
 <summary>Watch the contribution snake</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-contribution-grid-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-contribution-grid-snake.svg" alt="Animated snake following Tejas's GitHub contributions" width="960">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-contribution-grid-snake-dark.svg?v=2">
+  <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-contribution-grid-snake.svg?v=2" alt="Animated snake following Tejas's GitHub contributions" width="960">
 </picture>
 
 </details>
@@ -149,12 +149,12 @@ A year of GitHub activity, drawn as an isometric landscape. Each column's height
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-stats.svg">
-    <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-stats-light.svg" alt="Tejas's public GitHub statistics" width="440">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-stats.svg?v=2">
+    <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/github-stats-light.svg?v=2" alt="Tejas's public GitHub statistics" width="440">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/top-languages-dark.svg">
-    <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/top-languages-light.svg" alt="Language distribution in Tejas's public repositories" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/top-languages-dark.svg?v=2">
+    <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/top-languages-light.svg?v=2" alt="Language distribution in Tejas's public repositories" width="360">
   </picture>
 </p>
 

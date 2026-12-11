@@ -31,7 +31,7 @@ All eight generated images and static SVGs must pass validation before artifact 
 
 Only successful runs on `main` publish to the existing `output` branch. Publishing uses a normal Git push, stages the eight named image paths, and preserves branch history and unrelated files. Keep the `output` branch in place. Generation has read-only repository access and no persisted Git credentials; only publishing has `contents: write`. Direct actions are pinned to reviewed commits and the stats renderer to version 2.2.0. Update pins deliberately and inspect artifacts after upgrades.
 
-To refresh, open **Actions → Update Profile Assets → Run workflow**, select `main`, and run it. Check both `generate` and `publish`. GitHub's image cache can take time to reflect a newly published image. If publishing fails with HTTP 403, inspect repository/organization policies and branch rules before changing permissions. Do not assume a force-push or broader token is needed.
+To refresh, open **Actions → Update Profile Assets → Run workflow**, select `main`, and run it. Check both `generate` and `publish`. Generated image URLs include a `v` parameter to avoid stale GitHub image caches. Bump it in the README when adding images or changing their visual design, after confirming that the output files have been published. If publishing fails with HTTP 403, inspect repository/organization policies and branch rules before changing permissions. Do not assume a force-push or broader token is needed.
 
 ## Content and project evidence
 
