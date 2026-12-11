@@ -74,7 +74,7 @@ def render(login, total, days, theme):
         body += '</g>'
     body += f'<path d="M32 365H928" stroke="{p["line"]}"/>'
     body += text(32, 394, f"@{login} / GitHub contribution calendar", 13, p["muted"], 'class="mono"')
-    body += text(674, 394, "HEIGHT = DAILY CONTRIBUTIONS", 12, p["muted"], 'class="mono"')
+    body += text(674, 394, "DAILY CONTRIBUTIONS / LOG SCALE", 12, p["muted"], 'class="mono"')
     return svg(960, 420, f"{login}: {total} GitHub contributions, {active} active days. Isometric daily contribution calendar.", body)
 
 
