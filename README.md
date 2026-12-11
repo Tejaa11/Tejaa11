@@ -26,11 +26,7 @@
 
 A mix of team hackathons and hands-on experiments with AI. Each project links to its code so you can look inside.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://github.com/hub-mayank/vigil-platform"><img src="./assets/project-vigil.svg" alt="VIGIL — multi-agent systems" width="440"></a>
+<a href="https://github.com/hub-mayank/vigil-platform"><img src="./assets/project-vigil.svg" alt="VIGIL — multi-agent systems" width="960"></a>
 
 ### [VIGIL](https://github.com/hub-mayank/vigil-platform)
 
@@ -42,10 +38,7 @@ A railway anomaly-monitoring prototype with agents for monitoring, alerting, and
 
 [Code](https://github.com/hub-mayank/vigil-platform) · [Live](https://vigil-platform-six.vercel.app/) · [Demo](https://drive.google.com/file/d/1D4ErFd7KxERyWcuPdhcXOYzSkDtXT3NT/view)
 
-</td>
-<td width="50%" valign="top">
-
-<a href="https://github.com/adityapathak-dev/LIfeLens"><img src="./assets/project-lifelens.svg" alt="LifeLens — conversational AI" width="440"></a>
+<a href="https://github.com/adityapathak-dev/LIfeLens"><img src="./assets/project-lifelens.svg" alt="LifeLens — conversational AI" width="960"></a>
 
 ### [LifeLens](https://github.com/adityapathak-dev/LIfeLens)
 
@@ -57,12 +50,7 @@ A conversational advisor that makes the tradeoffs between study, career, and sta
 
 [Code](https://github.com/adityapathak-dev/LIfeLens) · [Live](https://l-ife-lens.vercel.app/) · [Demo](https://youtu.be/43tAQO-5JvQ)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://github.com/Tejaa11/scan-notes-rag"><img src="./assets/project-scan-notes.svg" alt="Scan Notes — OCR and retrieval" width="440"></a>
+<a href="https://github.com/Tejaa11/scan-notes-rag"><img src="./assets/project-scan-notes.svg" alt="Scan Notes — OCR and retrieval" width="960"></a>
 
 ### [Scan Notes](https://github.com/Tejaa11/scan-notes-rag)
 
@@ -74,10 +62,7 @@ Reads scanned pages with OCR, retrieves supporting passages, and checks that an 
 
 [Code & reproduction steps](https://github.com/Tejaa11/scan-notes-rag)
 
-</td>
-<td width="50%" valign="top">
-
-<a href="https://github.com/Tejaa11/GenAI-06"><img src="./assets/project-field-notes.svg" alt="Field Notes — document assistant" width="440"></a>
+<a href="https://github.com/Tejaa11/GenAI-06"><img src="./assets/project-field-notes.svg" alt="Field Notes — document assistant" width="960"></a>
 
 ### [Field Notes](https://github.com/Tejaa11/GenAI-06)
 
@@ -88,10 +73,6 @@ A document assistant for text-based PDFs and Excel workbooks. Answers identify t
 <sub>Python · PDF / XLSX · Semantic search · Ollama</sub>
 
 [Code & sample queries](https://github.com/Tejaa11/GenAI-06)
-
-</td>
-</tr>
-</table>
 
 <sub>VIGIL and LifeLens are team projects. Scan Notes and Field Notes are learning projects; their READMEs document AI assistance, scope, and limitations.</sub>
 

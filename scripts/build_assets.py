@@ -71,10 +71,11 @@ PROJECTS = {
 
 def project(data):
     number, name, category, accent, shape = data
-    body = '<rect x="1" y="1" width="438" height="138" rx="12" fill="#0e1929" stroke="#24374c"/>'
+    body = '<rect x="1" y="1" width="958" height="138" rx="12" fill="#0e1929" stroke="#24374c"/>'
     body += text(22, 31, f"{number} / {category}", 11, accent, 'class="mono" letter-spacing="1"')
     body += text(22, 84, name, 35, "#ecf4fc", 'font-weight="700" letter-spacing="-1"')
     body += f'<path d="M22 111H254" stroke="#24374c"/>'
+    body += '<g transform="translate(500 0)">'
     if shape == "signal":
         body += f'<path d="M298 79H315L324 52L337 99L351 35L365 79H413" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
     elif shape == "chat":
@@ -87,7 +88,8 @@ def project(data):
             body += f'<path d="M310 41V25H327M377 25H394V41M310 100V116H327M377 116H394V100M306 71H398" fill="none" stroke="{accent}" stroke-width="2"/>'
         else:
             body += f'<circle cx="391" cy="94" r="16" fill="#0e1929" stroke="{accent}" stroke-width="2"/><path d="M384 94L389 99L399 88" fill="none" stroke="{accent}" stroke-width="2"/>'
-    return svg(440, 140, f"{name} / {category}", body)
+    body += '</g>'
+    return svg(960, 140, f"{name} / {category}", body)
 
 
 BADGES = {
