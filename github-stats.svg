@@ -1,19 +1,19 @@
 
       <svg
-        width="467"
+        width="319.09999895095825"
         height="195"
-        viewBox="0 0 467 195"
+        viewBox="0 0 319.09999895095825 195"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-labelledby="descId"
       >
         <title id="titleId">Tejas Dadhich&#39;s GitHub Stats, Rank: C+</title>
-        <desc id="descId">Total Stars Earned: 0, Total Commits  (last year) : 119, Total PRs: 80, Total Issues: 6, Contributed to (last year): 56</desc>
+        <desc id="descId">Total Stars Earned: 0, Total Commits  (last year) : 119, Total PRs: 85, Total Issues: 6, Contributed to (last year): 60</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #70a5fd;
+            fill: #66d9ef;
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,7 +22,7 @@
           }
           
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #38bdae;
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #ecf4fc;
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -33,7 +33,7 @@
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #38bdae;
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #ecf4fc;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -46,18 +46,18 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #bf91f3;
+      fill: #b7ed86;
       display: block;
     }
 
     .rank-circle-rim {
-      stroke: #70a5fd;
+      stroke: #66d9ef;
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: #70a5fd;
+      stroke: #66d9ef;
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 192.33675706148415;
+        stroke-dashoffset: 190.948746489658;
       }
     }
   
@@ -117,8 +117,8 @@
           rx="4.5"
           height="99%"
           stroke="#e4e2e2"
-          width="466"
-          fill="#1a1b27"
+          width="318.09999895095825"
+          fill="#0b1220"
           stroke-opacity="0"
         />
 
@@ -143,18 +143,7 @@
           transform="translate(0, 55)"
         >
           
-    <g data-testid="rank-circle"
-          transform="translate(390.5, 47.5)">
-        <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
-        <circle class="rank-circle" cx="-10" cy="8" r="40" />
-        <g class="rank-text">
-          
-        <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
-          C+
-        </text>
-      
-        </g>
-      </g>
+    
     <svg x="0" y="0">
       <g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 450ms" transform="translate(25, 0)">
@@ -199,7 +188,7 @@
         x="224.01"
         y="12.5"
         data-testid="prs"
-      >80</text>
+      >85</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
@@ -229,7 +218,7 @@
         x="224.01"
         y="12.5"
         data-testid="contribs"
-      >56</text>
+      >60</text>
     </g>
   </g>
     </svg>
