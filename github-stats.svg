@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Tejas Dadhich&#39;s GitHub Stats, Rank: C+</title>
-        <desc id="descId">Total Stars Earned: 0, Total Commits  (last year) : 123, Total PRs: 86, Total Issues: 6, Contributed to (last year): 60</desc>
+        <desc id="descId">Total Stars Earned: 0, Total Commits  (last year) : 126, Total PRs: 91, Total Issues: 6, Contributed to (last year): 65</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 190.3503512316151;
+        stroke-dashoffset: 188.82641281844016;
       }
     }
   
@@ -173,7 +173,7 @@
         x="224.01"
         y="12.5"
         data-testid="commits"
-      >123</text>
+      >126</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
@@ -188,7 +188,7 @@
         x="224.01"
         y="12.5"
         data-testid="prs"
-      >86</text>
+      >91</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
@@ -218,7 +218,7 @@
         x="224.01"
         y="12.5"
         data-testid="contribs"
-      >60</text>
+      >65</text>
     </g>
   </g>
     </svg>
