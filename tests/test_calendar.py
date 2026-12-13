@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_calendar import load_calendar, render
+from build_calendar import load_calendar, render, render_night_train
 
 
 def fixture(count=0, weekday=1, total=None):
@@ -55,6 +55,20 @@ class CalendarTests(unittest.TestCase):
         week["contributionDays"] *= 2
         with self.assertRaises(ValueError):
             self.read(data)
+
+    def test_night_train_uses_reported_counts_and_active_days(self):
+        login, total, days = self.read(fixture(count=17))
+        for theme in ("dark", "light"):
+            result = render_night_train(login, total, days, theme)
+            self.assertIn("2026-12-07: 17 contributions", result)
+            self.assertIn("17 contributions, 1 active days", result)
+            self.assertIn("prefers-reduced-motion:reduce", result)
+
+    def test_night_train_with_no_activity_still_renders(self):
+        login, total, days = self.read(fixture())
+        result = render_night_train(login, total, days, "dark")
+        self.assertIn("0 contributions, 0 active days", result)
+        self.assertNotIn('fill="#f2bb76"><title>2026-12-07', result)
 
 
 if __name__ == "__main__":

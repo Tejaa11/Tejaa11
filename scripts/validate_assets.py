@@ -12,6 +12,8 @@ GENERATED = (
     "top-languages-light.svg",
     "contributions-3d-dark.svg",
     "contributions-3d-light.svg",
+    "night-train-dark.svg",
+    "night-train-light.svg",
 )
 
 
