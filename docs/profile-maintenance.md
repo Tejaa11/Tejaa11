@@ -6,7 +6,7 @@
 
 The user chose a mix of pixel art and anime. `assets/workshop/room.png` is an original illustration created with the built-in imagegen tool for this profile. Its complete prompt and provenance are in `assets/workshop/README.md`. The room is illustrative, rather than a photograph of Tejas or his actual room. No reference profile's art was copied.
 
-Run `python3 scripts/build_workshop.py` to reproduce the animated SVG and Field Notes console example. The source PNG stays unchanged. The SVG adds rain, steam, and a cursor as independent drawing layers. The README selects the still PNG when the reader prefers reduced motion; the SVG also suppresses its animation in that mode. The SVG embeds the PNG, so it makes no external image requests.
+Run `python3 scripts/build_workshop.py` to reproduce the animated SVG and Field Notes console example. The source PNG stays unchanged. The SVG adds rain clipped to the glass panes, a passing pixel train, steam from both mugs, typing, and monitor light as independent drawing layers. The README selects the still PNG when the reader prefers reduced motion; the SVG also hides all motion layers in that mode. The SVG embeds the PNG, so it makes no external image requests. Change the hero URL version when changing its animation so readers get the updated asset.
 
 `field-notes-output.txt` is the exact output of the public sample command documented beside it. If the project changes, rerun that command before updating the console illustration. Do not invent a model response or alter counts and citations for presentation.
 

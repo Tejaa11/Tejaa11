@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/workshop/room.png">
-  <img src="./assets/workshop/room-animated.svg" alt="Choppa's workshop: a rainy pixel-art coding room, a train outside, and a tiny Chopper by the keyboard" width="1200">
+  <img src="./assets/workshop/room-animated.svg?v=5" alt="Choppa's animated workshop: falling rain, a passing train, rising coffee steam, active monitors, and a tiny Chopper by the keyboard" width="1200">
 </picture>
 
 <h1>tejas / choppa.</h1>

@@ -1,6 +1,6 @@
 # Workshop artwork and demo provenance
 
-The room illustration was created for this profile with the built-in imagegen tool, combining the user's chosen pixel-art and anime directions. `room.png` is preserved unchanged. `scripts/build_workshop.py` supplies SVG motion layers without modifying the source pixels. The README selects the still PNG for reduced-motion readers.
+The room illustration was created for this profile with the built-in imagegen tool, combining the user's chosen pixel-art and anime directions. `room.png` is preserved unchanged. `scripts/build_workshop.py` supplies SVG motion layers without modifying the source pixels: falling rain clipped to the window panes, a passing pixel train, rising coffee steam, typing, and monitor light. The motion is deliberately visible at GitHub's display size. The README selects the still PNG for reduced-motion readers, and the SVG hides all motion layers in that mode too.
 
 The Chopper detail connects to Tejas's existing avatar and nickname. The scene is illustrative, rather than a photograph of Tejas or his actual room. No other profile's art was copied.
 
