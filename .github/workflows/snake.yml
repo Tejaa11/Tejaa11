@@ -31,6 +31,11 @@ jobs:
       - name: Check contribution renderer
         run: python3 -m unittest discover -s tests -v
 
+      - name: Check workshop artwork is reproducible
+        run: |
+          python3 scripts/build_workshop.py
+          git diff --exit-code -- assets/workshop
+
       - name: Generate snake game SVG
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
@@ -125,7 +130,7 @@ jobs:
           cp generated/*.svg .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg github-stats.svg github-stats-light.svg top-languages-dark.svg top-languages-light.svg contributions-3d-dark.svg contributions-3d-light.svg
+          git add -- github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg github-stats.svg github-stats-light.svg top-languages-dark.svg top-languages-light.svg contributions-3d-dark.svg contributions-3d-light.svg night-train-dark.svg night-train-light.svg
           if git diff --cached --quiet; then
             echo "Profile assets are already up to date."
             exit 0
