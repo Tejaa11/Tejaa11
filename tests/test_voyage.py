@@ -1,4 +1,5 @@
 """Check the public profile's data mapping and fail closed on upstream changes."""
+import re
 import sys
 import tempfile
 import unittest
@@ -7,10 +8,23 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_voyage import LEVELS, STATS, card, read_languages, read_stats, render_chart
-from voyage_art import FOAM, FRUIT
+from build_projects import PORTS, project
+from voyage_art import ART, FOAM, FRUIT
 
 
 class VoyageTests(unittest.TestCase):
+    def test_each_project_has_a_linked_banner_and_a_text_link(self):
+        readme = (ART.parents[1] / "README.md").read_text()
+        for index, port in enumerate(PORTS, 1):
+            name = port[0]
+            with self.subTest(name=name):
+                banner = project(index, *port)
+                self.assertEqual(banner, (ART / f"{name}.svg").read_text())
+                self.assertIn("prefers-reduced-motion:reduce", banner)
+                link = re.search(rf"\(\./assets/voyage/{name}\.svg\)\]\((https://github.com/[^)]+)\)", readme)
+                self.assertIsNotNone(link)
+                self.assertIn(f"]({link.group(1)})**", readme)
+
     def read(self, reader, rows):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "data.svg"

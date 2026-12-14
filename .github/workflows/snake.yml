@@ -31,10 +31,11 @@ jobs:
       - name: Check contribution renderer
         run: python3 -m unittest discover -s tests -v
 
-      - name: Check workshop artwork is reproducible
+      - name: Check workshop and project artwork is reproducible
         run: |
           python3 scripts/build_workshop.py
-          git diff --exit-code -- assets/workshop
+          python3 scripts/build_projects.py
+          git diff --exit-code -- assets/workshop assets/voyage
 
       - name: Generate snake game SVG
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3

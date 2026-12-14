@@ -4,6 +4,8 @@
 
 ## Workshop art
 
+The four project illustrations link to the same repositories as their text links. Run `python3 scripts/build_projects.py` to rebuild the banners and the icons on the section headings. The [voyage art notes](../assets/voyage/README.md) document the source layers. The Grand Line calendar and both stats cards are visible by default. The original night train and snake are in the Below deck disclosure.
+
 The user chose a mix of pixel art and anime. `assets/workshop/room.png` is an original illustration created with the built-in imagegen tool for this profile. Its complete prompt and provenance are in `assets/workshop/README.md`. The room is illustrative, rather than a photograph of Tejas or his actual room. No reference profile's art was copied.
 
 The active banner is `assets/workshop/room-pixel.gif`, a 48-frame, 4.8-second infinite loop. The hands and upper body move on separate timings. The [animation notes](../assets/workshop/typing/README.md) document the harbor background, six poses and export commands. Run `scripts/build_typing_gif.cjs` locally with resvg and FFmpeg to rebuild the GIF and its reduced-motion fallback, `room-pixel-still.png`. The daily workflow uses the committed files.
