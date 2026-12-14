@@ -6,7 +6,7 @@
 
 The user chose a mix of pixel art and anime. `assets/workshop/room.png` is an original illustration created with the built-in imagegen tool for this profile. Its complete prompt and provenance are in `assets/workshop/README.md`. The room is illustrative, rather than a photograph of Tejas or his actual room. No reference profile's art was copied.
 
-The active hero is `assets/workshop/room-typing.gif`, a 48-frame, 4.8-second infinite loop. The hands and upper body use separate timing over a fixed room. The original background and six typing poses from the built-in image generator are in `assets/workshop/typing/`, alongside the prompts and export instructions. Run `scripts/build_typing_gif.cjs` locally with resvg and FFmpeg to rebuild the GIF and its reduced-motion fallback, `room-typing-still.png`. The daily workflow uses the committed files.
+The active banner is `assets/workshop/room-pixel.gif`, a 48-frame, 4.8-second infinite loop. The hands and upper body move on separate timings. The [animation notes](../assets/workshop/typing/README.md) document the harbor background, six poses and export commands. Run `scripts/build_typing_gif.cjs` locally with resvg and FFmpeg to rebuild the GIF and its reduced-motion fallback, `room-pixel-still.png`. The daily workflow uses the committed files.
 
 Run `python3 scripts/build_workshop.py` to reproduce the previous animated SVG and Field Notes console example. The original source PNG and previous SVG remain available for compatibility. The SVG's own reduced-motion rules still hide its motion layers. Both the GIF and SVG are self-contained; neither fetches external image layers. Use a new filename or URL version for future hero updates so readers get the changed animation.
 
