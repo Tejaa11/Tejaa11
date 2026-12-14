@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/workshop/room.png">
-  <img src="./assets/workshop/room-animated.svg?v=5" alt="Choppa's animated workshop: falling rain, a passing train, rising coffee steam, active monitors, and a tiny Chopper by the keyboard" width="1200">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/workshop/room-typing-still.png">
+  <img src="./assets/workshop/room-typing.gif" alt="Choppa's anime workshop: a student typing with moving hands and a small head nod, falling rain, a passing train, and rising coffee steam" width="1200">
 </picture>
 
 <h1>tejas / choppa.</h1>
