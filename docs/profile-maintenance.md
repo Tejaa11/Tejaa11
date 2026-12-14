@@ -16,12 +16,15 @@ Official technology logos are vendored from Devicon commit `32fe1d3b3f36ad11f90a
 
 ## Dynamic images
 
-**Update Profile Assets** (`.github/workflows/snake.yml`) runs daily at 00:17 UTC (05:47 IST), on main pushes, on pull requests, and manually. It generates ten SVGs:
+**Update Profile Assets** (`.github/workflows/snake.yml`) runs daily at 00:17 UTC (05:47 IST), on main pushes, on pull requests, and manually. It generates thirteen SVGs.
 
+- `grand-line.svg`, `crew-log.svg` and `languages.svg` share a dark ocean palette across both GitHub themes.
 - Light/dark contribution snakes.
 - Light/dark public GitHub stats and language cards.
-- Light/dark night trains, visible in the README.
+- Light/dark night trains.
 - Light/dark isometric calendars, retained for compatibility.
+
+`scripts/build_voyage.py` renders the Grand Line chart from the same calendar JSON. A tile represents one reported day, with Sunday at the top. Missing days in partial weeks stay blank. The five colors represent 0, 1–2, 3–5, 6–9 and 10+ contributions. The ship is decorative. The stats and language cards read the dark SVGs emitted by the pinned stats action. Missing fields or malformed values stop publication. Repository counts refer to repositories contributed to over the past year. See [art notes](../assets/voyage/README.md) for sources.
 
 The night train uses GitHub's actual contribution calendar: one building per returned week, a window per reported day, and a lit window when the daily count is greater than zero. Building height uses the square root of that week's contribution count; this scale is labeled in the SVG. Animation is decorative and does not encode extra activity. Reduced-motion readers see a stationary train.
 
@@ -30,12 +33,14 @@ The night train uses GitHub's actual contribution calendar: one building per ret
 ```sh
 gh api graphql -f query='query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount date weekday } } } } } }' -f login=Tejaa11 > /tmp/calendar.json
 python3 scripts/build_calendar.py /tmp/calendar.json
+# With github-stats.svg and top-languages-dark.svg from the Actions artifact in dist/
+python3 scripts/build_voyage.py /tmp/calendar.json
 python3 -m unittest discover -s tests -v
 ```
 
 Every generated SVG and static SVG must validate before publishing. The workflow also checks that the workshop assets rebuild without a diff. Pull requests create a `profile-assets` artifact for review and skip publishing. Failed generation leaves the previous published images intact.
 
-Only successful main runs publish to the existing `output` branch. Publishing stages the ten named files and uses a normal Git push, preserving history and unrelated files. Generation has read-only access and no persisted Git credentials. Publishing alone has `contents: write`. Direct actions and the stats renderer remain pinned. No new secrets or external hosting are required.
+Only successful main runs publish to the existing `output` branch. Publishing stages the thirteen named files and uses a normal Git push, preserving history and unrelated files. Generation has read-only access and no persisted Git credentials. Publishing alone has `contents: write`. Direct actions and the stats renderer remain pinned. No new secrets or external hosting are required.
 
 When adding a new dynamic image, publish the reviewed asset before switching the main README to it. Use a new URL version parameter for newly introduced images or major visual changes to avoid cached 404s. To refresh normally, use **Actions → Update Profile Assets → Run workflow → main** and check both jobs. Diagnose a publishing 403 against branch and repository policies before changing permissions.
 
