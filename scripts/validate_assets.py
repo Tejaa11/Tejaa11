@@ -4,6 +4,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 GENERATED = (
+    "grand-line.svg",
+    "crew-log.svg",
+    "languages.svg",
     "github-contribution-grid-snake.svg",
     "github-contribution-grid-snake-dark.svg",
     "github-stats.svg",
