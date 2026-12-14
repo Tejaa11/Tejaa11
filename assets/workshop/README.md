@@ -1,6 +1,8 @@
 # Workshop artwork and demo provenance
 
-The room illustration was created for this profile with the built-in imagegen tool, combining the user's chosen pixel-art and anime directions. `room.png` is preserved unchanged. `scripts/build_workshop.py` supplies SVG motion layers without modifying the source pixels: falling rain clipped to the window panes, a passing pixel train, rising coffee steam, typing, and monitor light. The motion is deliberately visible at GitHub's display size. The README selects the still PNG for reduced-motion readers, and the SVG hides all motion layers in that mode too.
+The room illustration was created for this profile with the built-in imagegen tool, combining the user's chosen pixel-art and anime directions. `room.png` is preserved unchanged. The active hero is `room-typing.gif`: six drawn typing poses, including hand and head movement, assembled over a fixed room with rain, steam, train, and monitor light. Its source images, full edit prompts, and export steps are in [typing/README.md](typing/README.md). Reduced-motion readers get the matching `room-typing-still.png`.
+
+`scripts/build_workshop.py` still builds the previous animated SVG and the Field Notes example. The SVG remains available for compatibility, but the public README now uses the actual GIF.
 
 The Chopper detail connects to Tejas's existing avatar and nickname. The scene is illustrative, rather than a photograph of Tejas or his actual room. No other profile's art was copied.
 

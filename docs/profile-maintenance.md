@@ -6,7 +6,9 @@
 
 The user chose a mix of pixel art and anime. `assets/workshop/room.png` is an original illustration created with the built-in imagegen tool for this profile. Its complete prompt and provenance are in `assets/workshop/README.md`. The room is illustrative, rather than a photograph of Tejas or his actual room. No reference profile's art was copied.
 
-Run `python3 scripts/build_workshop.py` to reproduce the animated SVG and Field Notes console example. The source PNG stays unchanged. The SVG adds rain clipped to the glass panes, a passing pixel train, steam from both mugs, typing, and monitor light as independent drawing layers. The README selects the still PNG when the reader prefers reduced motion; the SVG also hides all motion layers in that mode. The SVG embeds the PNG, so it makes no external image requests. Change the hero URL version when changing its animation so readers get the updated asset.
+The active hero is `assets/workshop/room-typing.gif`, a 48-frame, 4.8-second infinite loop. The hands and upper body use separate timing over a fixed room. The original background and six typing poses from the built-in image generator are in `assets/workshop/typing/`, alongside the prompts and export instructions. Run `scripts/build_typing_gif.cjs` locally with resvg and FFmpeg to rebuild the GIF and its reduced-motion fallback, `room-typing-still.png`. The daily workflow uses the committed files.
+
+Run `python3 scripts/build_workshop.py` to reproduce the previous animated SVG and Field Notes console example. The original source PNG and previous SVG remain available for compatibility. The SVG's own reduced-motion rules still hide its motion layers. Both the GIF and SVG are self-contained; neither fetches external image layers. Use a new filename or URL version for future hero updates so readers get the changed animation.
 
 `field-notes-output.txt` is the exact output of the public sample command documented beside it. If the project changes, rerun that command before updating the console illustration. Do not invent a model response or alter counts and citations for presentation.
 
