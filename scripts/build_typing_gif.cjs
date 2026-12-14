@@ -11,11 +11,12 @@ const {Resvg} = require('@resvg/resvg-js');
 const root = path.resolve(__dirname, '..');
 const assets = path.join(root, 'assets/workshop');
 const data = name => 'data:image/png;base64,' + fs.readFileSync(path.join(assets, name)).toString('base64');
-const background = data('typing/background.png');
+const background = data('typing/pixel-background.png');
 const poses = data('typing/poses.png');
 const FRAMES = 48;
-const WIDTH = 868;
-const HEIGHT = 350;
+// Composite every layer on the same pixel grid, then double without smoothing.
+const WIDTH = 434;
+const HEIGHT = 175;
 const anchors = [[0, 0], [3, 2], [0, 0], [3, -1], [0, 1], [3, 0]];
 // Hands move in short bursts. Hold the gaze between two glances down.
 const hands = [
@@ -43,6 +44,37 @@ const rain = Array.from({length: 160}, () => ({
   speed: 1 + Math.floor(random() * 3), length: 20 + Math.floor(random() * 24),
 }));
 
+// Interpolate along the viaduct. Each coach stays upright as it rounds the bend.
+const track = [
+  [795, 338], [755, 346], [715, 355], [675, 367], [635, 377],
+  [595, 387], [556, 399], [520, 415], [498, 434], [491, 451],
+  [502, 472], [529, 490], [564, 504], [606, 515], [650, 530],
+];
+function rail(t) {
+  const i = Math.max(0, Math.min(track.length - 2, Math.floor(t)));
+  return track[i].map((v, j) => Math.round(v + (track[i + 1][j] - v) * (t - i)));
+}
+
+function seaTrain(phase) {
+  let cars = '';
+  for (let car = 3; car >= 0; car--) {
+    const t = phase * 19 - car;
+    const [x, y] = rail(t);
+    const [u, v] = rail(t - .97);
+    const h = Math.round(21 + t);
+    const w = Math.round(h * .45);
+    cars += `<g stroke="#111b39" stroke-width="3">
+      <path d="M${x} ${y}L${u} ${v}v-${h}L${x} ${y-h}Z" fill="#b13832"/>
+      <path d="M${u} ${v-h}L${x} ${y-h}" stroke="#a2bcd8" stroke-width="5"/>
+      <path d="M${u} ${v-h*.57}L${x} ${y-h*.57}" stroke="#ffdc83" stroke-dasharray="8 6" stroke-width="10"/>
+      <rect x="${x-w}" y="${y-h}" width="${2*w}" height="${h}" rx="5" fill="#8b252a"/>
+      <rect x="${x-w+3}" y="${y-h+3}" width="${2*w-6}" height="${h*.42}" fill="#31587b"/>
+    </g>`;
+    if (car === 0) cars += `<circle cx="${x}" cy="${y-7}" r="6" fill="#fff4b8"/>`;
+  }
+  return cars;
+}
+
 function frameSvg(frame) {
   const phase = frame / FRAMES;
   const drops = rain.map(drop => {
@@ -50,7 +82,7 @@ function frameSvg(frame) {
     return `<path d="M${drop.x.toFixed(2)} ${y.toFixed(2)}l-6 ${drop.length}"/>`;
   }).join('');
   let steam = '';
-  for (const [x, y] of [[260, 550], [1740, 438]]) {
+  for (const [x, y] of [[285, 555], [1740, 440]]) {
     for (let i = 0; i < 3; i++) {
       const p = (phase * 2 + i / 3) % 1;
       steam += `<path d="M${x + i * 5} ${y}q-12-15 0-29t0-29" ` +
@@ -58,16 +90,16 @@ function frameSvg(frame) {
         `opacity="${(Math.sin(p * Math.PI) * .55).toFixed(3)}"/>`;
     }
   }
-  const trainX = 900 - phase * 600;
-  const trainY = 340 + 250 * phase ** 1.7;
-  const angle = Math.atan2(425 * phase ** .7, -600) * 180 / Math.PI;
-  const windows = Array.from({length: 7}, (_, i) =>
-    `<rect x="${-74 + i * 9}" y="-4" width="5" height="6" fill="#ffcb81"/>`).join('');
+  const beacon = Math.max(0, Math.sin(phase * 4 * Math.PI)) ** 6;
+  // A single glint travels across the curls of the fruit during a typing pause.
+  const glint = [5, 10, 16, 10, 5][frame - 19] || 0;
   const glow = (.06 + .07 * (1 + Math.sin(phase * 4 * Math.PI))).toFixed(3);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 1984 800">
-    <defs><clipPath id="glass"><path d="M80 55L140 63V514L58 524Z M161 85L431 100V509L166 520Z M459 95L757 119V503L459 513Z M460 9L754 47V93L460 68Z"/></clipPath></defs>
+    <defs><clipPath id="glass"><path d="M80 55L134 63V420H61Z M161 85L431 100V509H267V459L166 419Z M459 95L751 119V341L691 371L671 429L626 509H459Z M460 9L754 47V93L460 68Z"/></clipPath></defs>
     <image width="1984" height="800" preserveAspectRatio="none" href="${background}"/>
-    <path d="M1420 310L1638 289L1636 398H1546V430L1415 431Z" fill="#bbf49a" opacity="${glow}"/>
+    <path d="M1423 311L1635 292L1632 371H1550V427L1417 430Z" fill="#bbf49a" opacity="${glow}"/>
+    <path transform="translate(${1563 + (frame - 21) * 4} 418) scale(${glint})"
+      d="M0-1H.17V-.17H1V.17H.17V1H-.17V.17H-1V-.17H-.17V-1Z" fill="#fffed5"/>
     <g transform="translate(1055 197) scale(${563/512} ${625/512})">
       <defs>
         <clipPath id="seated"><path d="M0 230H282V315H512V512H0Z M412 216H512V315H412Z"/></clipPath>
@@ -79,11 +111,12 @@ function frameSvg(frame) {
       ${cel(hands[frame], 'arms')}
     </g>
     <g clip-path="url(#glass)">
-      <g fill="none" stroke="#c2dff2" stroke-width="3" opacity=".46">${drops}</g>
-      <g transform="translate(${trainX.toFixed(2)},${trainY.toFixed(2)}) rotate(${angle.toFixed(2)})">
-        <path d="M-82-8H-8L0-3V7H-82Z" fill="#293d50" stroke="#91a4af" stroke-width="2"/>
-        ${windows}<rect x="-4" y="-3" width="4" height="6" fill="#fff1b3"/>
+      <g fill="#fff3ad" opacity="${beacon}">
+        <circle cx="715" cy="159" r="22" opacity=".23"/>
+        <path d="M683 159l28-4 4-14 4 14 28 4-28 4-4 14-4-14Z"/>
       </g>
+      ${seaTrain(phase)}
+      <g fill="none" stroke="#b9eaff" stroke-width="4" opacity=".58">${drops}</g>
     </g>
     <g fill="none" stroke="#f8e7ce" stroke-width="5" stroke-linecap="round">${steam}</g>
   </svg>`;
@@ -98,15 +131,20 @@ try {
     const png = new Resvg(frameSvg(frame)).render().asPng();
     fs.writeFileSync(path.join(folder, `frame-${String(frame).padStart(3, '0')}.png`), png);
   }
-  fs.copyFileSync(path.join(folder, 'frame-000.png'), path.join(assets, 'room-typing-still.png'));
+  const gif = path.join(assets, 'room-pixel.gif');
   execFileSync('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y', '-framerate', '10',
     '-i', path.join(folder, 'frame-%03d.png'), '-filter_complex',
-    '[0:v]format=rgb24,split[a][b];[a]palettegen=reserve_transparent=1[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
-    '-frames:v', String(FRAMES), '-loop', '0', path.join(assets, 'room-typing.gif'),
+    '[0:v]format=rgb24,scale=iw*2:ih*2:flags=neighbor,split[a][b];' +
+    '[a]palettegen=max_colors=128:reserve_transparent=1[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+    '-frames:v', String(FRAMES), '-loop', '0', gif,
   ]);
-  console.log(`Built ${FRAMES} frames, ${WIDTH}×${HEIGHT}, ${FRAMES / 10} seconds, infinite loop`);
-  console.log(`GIF: ${fs.statSync(path.join(assets, 'room-typing.gif')).size} bytes`);
+  execFileSync('ffmpeg', [
+    '-hide_banner', '-loglevel', 'error', '-y', '-i', gif, '-frames:v', '1',
+    path.join(assets, 'room-pixel-still.png'),
+  ]);
+  console.log(`Built ${FRAMES} frames, ${WIDTH*2}×${HEIGHT*2}, ${FRAMES / 10} seconds, infinite loop`);
+  console.log(`GIF: ${fs.statSync(gif).size} bytes`);
 } finally {
   if (arg === -1) fs.rmSync(folder, {recursive: true, force: true});
 }

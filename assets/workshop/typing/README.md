@@ -2,7 +2,9 @@
 
 The built-in imagegen tool edited the original room into `background.png` and drew the six transparent typing poses in `poses.png`. These selected generated assets are preserved unchanged. The atlas is a 2-column × 3-row grid of 512px square cells. No art from the reference profile was copied.
 
-`scripts/build_typing_gif.cjs` assembles the poses over the room and adds rain, a passing train, steam and monitor light. The 868 × 350 GIF loops every 4.8 seconds, with 48 frames at 10 fps. The hands type in short bursts while the head and shoulders move more slowly. Masks keep the chair, legs and far end of the keyboard fixed. A shared palette lets the encoder reuse unchanged pixels between frames.
+`scripts/build_typing_gif.cjs` places the student in `pixel-background.png`, a harbor version of `background.png` made with the built-in imagegen tool. The hands type in short bursts while the head and shoulders move more slowly. Masks keep the chair, legs and far end of the keyboard fixed. The train follows points along the new viaduct. The lighthouse, rain, steam, screen light and glint on the Devil Fruit share a 48-frame cycle at 10 fps.
+
+The renderer composites at 434 × 175 pixels. FFmpeg doubles the result with nearest-neighbor scaling and applies a shared 128-color palette. The resulting 868 × 350 GIF loops every 4.8 seconds.
 
 To regenerate the GIF locally, run these commands from the repository root.
 
@@ -11,7 +13,15 @@ npm install --prefix /tmp/workshop-render --no-audit --no-fund @resvg/resvg-js@2
 NODE_PATH=/tmp/workshop-render/node_modules node scripts/build_typing_gif.cjs
 ```
 
-The export used FFmpeg 9.1 on PATH. The renderer also saves `../room-typing-still.png` for readers who request reduced motion. The original `../room.png` and previous SVG remain available for compatibility.
+The export used FFmpeg 9.1 on PATH. The renderer saves `../room-pixel.gif` and extracts its first frame as `../room-pixel-still.png` for readers who request reduced motion. The original room, SVG and earlier GIF remain available.
+
+## Harbor background edit prompt
+
+Input image: `background.png`
+
+```text
+Repaint this exact empty panoramic attic room background for a pixel art game's animated scene. Keep 2.5:1 extra wide framing, camera and coordinates. Make it gorgeous, deliberately chunky 16-bit Japanese pixel art with fat square pixel clusters on a 430 x 174 grid enlarged with nearest neighbor, every contour stair-stepped, sharp hand-placed highlights, dark ink outlines, no airbrush or tiny texture. Rich indigo and cobalt rainy blue shadows mixed with glowing warm honey, crisp ruby reds, turquoise. Make this the coziest late night coder's room of a One Piece superfan. Add a handful of BIG beautifully designed readable One Piece props. On the books on the left trunk at the base of the window put a large golden yellow woven straw hat with a broad bright red ribbon around its crown, resting at a jaunty angle. Keep a mug next to that. Above the little beige CRT replace train poster with a large black cloth pennant featuring a simple white grinning pirate skull in a yellow red-band straw hat over crossed bones. Replace the diagram beside it with pinned old parchment sea chart with small islands, compass rose, a red dashed voyage and X. Replace the small figurine in front of right monitor with a luminous rich purple round spiral-pattern Devil Fruit with plump swirl markings and a curly green stem on a small gold stand. A couple of tangerines with leaves and a brass glass Log Pose compass on right bookshelf. Out the window make a dreamy midnight blue seaside town with warm lit windows, moon behind clouds, a distant sailing ship with ivory sails in harbor, and keep curving elevated railway tracks exactly in place but with NO train (train added in animation). Light rain only. Keep sleeping cat, books, map, plants, lamp, dark teal code screens, backpack, wood furniture and charm. Essential: keep window glass, desktop surface at 62% height, both screens, lamp, cups and room geometry at same positions as source. Leave an empty seating space in front of the desk. No people, no characters, no chair, no keyboard, no text or labels or borders. Edge-to-edge detailed yet legible pixel art.
+```
 
 ## Background edit prompt
 

@@ -1,6 +1,6 @@
 # Workshop artwork and demo provenance
 
-The room illustration was created for this profile with the built-in imagegen tool, combining the user's chosen pixel-art and anime directions. `room.png` is preserved unchanged. The active hero is `room-typing.gif`: six drawn typing poses, including hand and head movement, assembled over a fixed room with rain, steam, train, and monitor light. Its source images, full edit prompts, and export steps are in [typing/README.md](typing/README.md). Reduced-motion readers get the matching `room-typing-still.png`.
+The profile opens with `room-pixel.gif`. Six typing poses share a pixel grid with a rainy harbor and a One Piece fan's workshop. The student types while a train rounds the bend outside. Readers who prefer reduced motion get the first frame in `room-pixel-still.png`. The [typing notes](typing/README.md) include the source artwork, prompts and export steps. The original `room.png` and earlier `room-typing.gif` remain available.
 
 `scripts/build_workshop.py` still builds the previous animated SVG and the Field Notes example. The SVG remains available for compatibility, but the public README now uses the actual GIF.
 
