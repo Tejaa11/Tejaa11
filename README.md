@@ -1,27 +1,42 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/workshop/room-pixel-still.png">
-  <img src="./assets/workshop/room-pixel.gif" alt="A student types beneath a One Piece Straw Hat flag beside a purple Devil Fruit. A train curves around the rainy harbor outside the pixel-art workshop." width="1200">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/harbor-still.png?v=1">
+  <img src="https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/harbor.gif?v=1" alt="A student types beneath a One Piece Straw Hat flag beside a purple Devil Fruit. A train curves around the harbor outside the pixel-art workshop." width="1200">
 </picture>
 
-<h1>tejas / choppa. <img src="./assets/voyage/hat.svg" alt="" width="44"></h1>
+<h1>Tejas Dadhich <samp>/ choppa</samp> <img src="./assets/voyage/hat.svg" alt="" width="44"></h1>
 
-I'm Tejas Dadhich, a CS (AI/ML) student and Dev Head at **NEX-CELL Entrepreneurship Club**. I work mostly in Python and C++. Lately I've been building tools that can point to the page or spreadsheet row behind an answer.
+CS (AI/ML) student. I build tools that show where an answer came from, down to the page or row.<br>
+Dev Head at **NEX-CELL Entrepreneurship Club** · Python / C++
 
-[mail](mailto:dadhichtejas653@gmail.com) &nbsp; / &nbsp; [linkedin](https://www.linkedin.com/in/tejas-dadhich653/) &nbsp; / &nbsp; [repos](https://github.com/Tejaa11?tab=repositories) &nbsp; / &nbsp; [merged work](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATejaa11+-repo%3ATejaa11%2FTejaa11&type=pullrequests)
+[Email](mailto:dadhichtejas653@gmail.com) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/tejas-dadhich653/) &nbsp; / &nbsp; [Repos](https://github.com/Tejaa11?tab=repositories) &nbsp; / &nbsp; [Merged PRs](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATejaa11+-repo%3ATejaa11%2FTejaa11&type=pullrequests)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/voyage/bug-hunt-mobile.svg">
+  <img src="./assets/voyage/bug-hunt.svg" alt="Wanted, SNAGLINE PR 1037. Can True sneak past this timestamp check? isinstance(True, (int, float))" width="960">
+</picture>
+
+<details>
+<summary>Reveal the answer and my merged fix in SNAGLINE</summary>
+
+**Yes.** Python treats `bool` as a subclass of `int`, so `isinstance(True, (int, float))` returns `True`. That lets a boolean pass as a timestamp. My fix rejects invalid timestamps before they reach the detector, including `NaN` and infinity.
+
+[See the patch and regression tests ↗](https://github.com/Under-Research-Labs/SNAGLINE/pull/1037/files)
+
+</details>
 
 ## <img src="./assets/voyage/ship.svg" width="38" alt=""> Projects
 
 [![VIGIL · Water 7 · open the repository](./assets/voyage/vigil.svg)](https://github.com/hub-mayank/vigil-platform)
 
-**[VIGIL](https://github.com/hub-mayank/vigil-platform)** is a railway monitoring prototype with separate agents for detecting anomalies, raising alerts, and taking action. Our four-person team built it at FAR AWAY 2026. I helped with the frontend, visuals, and presentation. [Watch the demo ↗](https://drive.google.com/file/d/1D4ErFd7KxERyWcuPdhcXOYzSkDtXT3NT/view)
+**[VIGIL](https://github.com/hub-mayank/vigil-platform)** is a prototype that flags anomalies in railway sensor data. I helped our four-person team with the frontend, visuals, and presentation at FAR AWAY 2026. [Watch the demo ↗](https://drive.google.com/file/d/1D4ErFd7KxERyWcuPdhcXOYzSkDtXT3NT/view)
 
 [![LifeLens · Reverse Mountain · open the repository](./assets/voyage/lifelens.svg)](https://github.com/adityapathak-dev/LIfeLens)
 
-**[LifeLens](https://github.com/adityapathak-dev/LIfeLens)** is a conversational advisor for study, career, and startup decisions. I contributed to the team that placed **43rd out of 424 (top 10%)** at the USAII Global AI Hackathon 2026. [Watch the demo ↗](https://youtu.be/43tAQO-5JvQ)
+**[LifeLens](https://github.com/adityapathak-dev/LIfeLens)** helps people explore study, career, and startup decisions. Our team placed **43rd out of 424 (top 10%)** at the USAII Global AI Hackathon 2026. [Watch the demo ↗](https://youtu.be/43tAQO-5JvQ)
 
 [![Scan Notes · Ohara · open the repository](./assets/voyage/scan-notes.svg)](https://github.com/Tejaa11/scan-notes-rag)
 
-**[Scan Notes](https://github.com/Tejaa11/scan-notes-rag)** turns scanned pages into searchable text with OCR. It combines BM25 and vector search, then checks that each quote actually appears on the cited page. I tested it against a vector-only baseline.
+**[Scan Notes](https://github.com/Tejaa11/scan-notes-rag)** combines OCR, BM25 and vector search to find quotes in scans. It checks each quote against the cited page. I tested it against a vector-only baseline.
 
 [![Field Notes · Little Garden · open the repository](./assets/voyage/field-notes.svg)](https://github.com/Tejaa11/GenAI-06)
 
@@ -38,23 +53,19 @@ I'm Tejas Dadhich, a CS (AI/ML) student and Dev Head at **NEX-CELL Entrepreneurs
 
 ## <img src="./assets/voyage/hat.svg" width="42" alt=""> Open source
 
+[![Grand Line Gazette with recent upstream merges and recent pushes to public projects](https://raw.githubusercontent.com/Tejaa11/Tejaa11/output/gazette.svg?v=1)](https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ATejaa11+-user%3ATejaa11+sort%3Aupdated-desc&type=pullrequests)
+
+[Browse merged PRs ↗](https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ATejaa11+-user%3ATejaa11+sort%3Aupdated-desc&type=pullrequests) &nbsp; / &nbsp; [Recently updated repos ↗](https://github.com/Tejaa11?tab=repositories&sort=updated)
+
+<details>
+<summary>Four patches I’d show in a code review</summary>
+
 | Project | What changed |
 | :-- | :-- |
 | [**SNAGLINE**](https://github.com/Under-Research-Labs/SNAGLINE/pull/1037) | Strict monitor ingestion now rejects invalid timestamps before they reach detector state. |
 | [**rssn**](https://github.com/Apich-Organization/rssn/pull/433) | Fixed nested Python boolean sequences losing their tensor shape and element type. |
 | [**rocketbox-threejs**](https://github.com/ch-bas/rocketbox-threejs/pull/49) | Made avatar load failures explain the failing URL and fixed query strings and scene-wrapper handling. |
 | [**seniords**](https://github.com/turki013/seniords/pull/6) | Added checks for features that weren't available at prediction time, to help catch data leakage. |
-
-<details>
-<summary><b>a 10-second bug hunt.</b> Would you accept <code>True</code> as a timestamp?</summary>
-
-```python
-isinstance(True, (int, float))  # True
-```
-
-Python's `bool` subclasses `int`, so this check lets a boolean through. `NaN` and infinity need checking too. In strict monitoring, those inputs should fail before changing state.
-
-That's the edge case behind my [SNAGLINE fix and regression tests](https://github.com/Under-Research-Labs/SNAGLINE/pull/1037/files).
 
 </details>
 
@@ -88,7 +99,9 @@ Each tile is a day on the Grand Line. Gold marks days with 10 or more contributi
 <sub>Updated daily. Commit and repository counts cover the past year. Language percentages reflect code volume in public repositories.</sub>
 
 <details>
-<summary>Below deck · the night train and the contribution snake</summary>
+<summary>Below deck · workshop scenes, night train and contribution snake</summary>
+
+The workshop follows India time. Visit it in [daylight](https://raw.githubusercontent.com/Tejaa11/Tejaa11/main/assets/workshop/room-day.gif), at [sunset](https://raw.githubusercontent.com/Tejaa11/Tejaa11/main/assets/workshop/room-sunset.gif), or on a [rainy night](https://raw.githubusercontent.com/Tejaa11/Tejaa11/main/assets/workshop/room-pixel.gif).
 
 Every building is a week. Every lit window is a day I contributed.
 
