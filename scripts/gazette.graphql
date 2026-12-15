@@ -1,0 +1,15 @@
+query($login: String!, $search: String!) {
+  user(login: $login) {
+    login
+    repositories(first: 8, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER,
+                 orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes { name isPrivate isArchived isFork pushedAt }
+    }
+  }
+  search(query: $search, type: ISSUE, first: 12) {
+    nodes { ... on PullRequest {
+      title number mergedAt author { login }
+      repository { nameWithOwner isPrivate isFork isArchived }
+    } }
+  }
+}

@@ -11,7 +11,12 @@ const {Resvg} = require('@resvg/resvg-js');
 const root = path.resolve(__dirname, '..');
 const assets = path.join(root, 'assets/workshop');
 const data = name => 'data:image/png;base64,' + fs.readFileSync(path.join(assets, name)).toString('base64');
-const background = data('typing/pixel-background.png');
+const sceneArg = process.argv.indexOf('--scene');
+const scene = sceneArg === -1 ? 'night' : process.argv[sceneArg + 1];
+if (!['day', 'sunset', 'night'].includes(scene)) throw new Error('--scene expects day, sunset or night');
+const night = scene === 'night';
+const stem = night ? 'room-pixel' : 'room-' + scene;
+const background = data(night ? 'typing/pixel-background.png' : 'typing/' + scene + '.png');
 const poses = data('typing/poses.png');
 const FRAMES = 48;
 // Composite every layer on the same pixel grid, then double without smoothing.
@@ -75,6 +80,16 @@ function seaTrain(phase) {
   return cars;
 }
 
+function gulls(phase) {
+  return [0, 1, 2].map(i => {
+    const x = 35 + 860 * phase - 42 * i;
+    const y = 190 - 36 * phase + [0, 22, -14][i];
+    const wing = Math.round(10 * Math.cos(2 * Math.PI * (phase * 5 + i / 3)));
+    return `<path d="M${x} ${y}l-10 -5 -10 ${-wing} M${x} ${y}l10 -5 10 ${-wing}"
+      stroke="#202443" stroke-width="5" fill="none"/>`;
+  }).join('');
+}
+
 function frameSvg(frame) {
   const phase = frame / FRAMES;
   const drops = rain.map(drop => {
@@ -90,7 +105,7 @@ function frameSvg(frame) {
         `opacity="${(Math.sin(p * Math.PI) * .55).toFixed(3)}"/>`;
     }
   }
-  const beacon = Math.max(0, Math.sin(phase * 4 * Math.PI)) ** 6;
+  const beacon = night ? Math.max(0, Math.sin(phase * 4 * Math.PI)) ** 6 : 0;
   // A single glint travels across the curls of the fruit during a typing pause.
   const glint = [5, 10, 16, 10, 5][frame - 19] || 0;
   const glow = (.06 + .07 * (1 + Math.sin(phase * 4 * Math.PI))).toFixed(3);
@@ -116,7 +131,7 @@ function frameSvg(frame) {
         <path d="M683 159l28-4 4-14 4 14 28 4-28 4-4 14-4-14Z"/>
       </g>
       ${seaTrain(phase)}
-      <g fill="none" stroke="#b9eaff" stroke-width="4" opacity=".58">${drops}</g>
+      ${night ? `<g fill="none" stroke="#b9eaff" stroke-width="4" opacity=".58">${drops}</g>` : gulls(phase)}
     </g>
     <g fill="none" stroke="#f8e7ce" stroke-width="5" stroke-linecap="round">${steam}</g>
   </svg>`;
@@ -131,7 +146,7 @@ try {
     const png = new Resvg(frameSvg(frame)).render().asPng();
     fs.writeFileSync(path.join(folder, `frame-${String(frame).padStart(3, '0')}.png`), png);
   }
-  const gif = path.join(assets, 'room-pixel.gif');
+  const gif = path.join(assets, stem + '.gif');
   execFileSync('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y', '-framerate', '10',
     '-i', path.join(folder, 'frame-%03d.png'), '-filter_complex',
@@ -141,7 +156,7 @@ try {
   ]);
   execFileSync('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y', '-i', gif, '-frames:v', '1',
-    path.join(assets, 'room-pixel-still.png'),
+    path.join(assets, stem + '-still.png'),
   ]);
   console.log(`Built ${FRAMES} frames, ${WIDTH*2}×${HEIGHT*2}, ${FRAMES / 10} seconds, infinite loop`);
   console.log(`GIF: ${fs.statSync(gif).size} bytes`);

@@ -42,3 +42,19 @@ Registration: the chair and keyboard MUST remain exactly the same size, angle, s
 Frame sequence, row-major (top left, top right, middle left, middle right, bottom left, bottom right): 1 relaxed typing neutral head; 2 right fingers press keys, left fingers lift slightly, head dips a few pixels; 3 left fingers press and right fingers lift, shoulders lean forward a few pixels; 4 right fingers press, head rises slightly; 5 left fingers press, head tilts very slightly right; 6 hands return close to frame 1, head nearly neutral. Small believable differences, maximum 2-3 degrees of head angle, no major gestures. This is a seamless looping anime typing cycle. Facial detail stays hidden.
 Highest priorities: complete transparent cutouts, exact six-frame grid, same character and registration, visible alternating finger/wrist movement. No new objects, no third hand, no floating limbs, no text. Transparency everywhere except these six sprites.
 ```
+
+## Day and sunset
+
+Pass `--scene day` or `--scene sunset` to the same Node command for the other two loops and their matching stills. The default is `--scene night`. The two lighter scenes use gulls in place of the nighttime rain. FFmpeg exported the built-in imagegen edits of `pixel-background.png` at 992 × 400 with area sampling. Their source layers are `day.png` and `sunset.png`.
+
+### Day prompt
+
+```text
+Edit ONLY time of day, lighting and weather on this exact ultra-wide 2.5:1 pixel art game background. This is an animation background. Camera completely locked, preserve every object, framing and window, exactly the original positions, dimensions and size of all details. Especially the curving train tracks, mug, both monitors, desk surface, stem and purple fruit. Keep same cat, flag, hat, chart, books and ship, no train, no people, no keyboard, no chair. Keep empty seating area. Preserve crisp, charming 16-bit Japanese anime pixel art with bold chunky stair-stepped pixel clusters, no blurring, no text overlays, absolutely no change to composition. Remove rain and moon. Turn it into a fresh bright blue-sky tropical MORNING. Brilliant sunlit turquoise harbor, white fluffy cumulus clouds, warm cheerful crisp daylight illuminating the room from the left, dappled pale gold morning sun coming through ivy and falling across floor and backpack. Beautiful vivid blues and greens. Interior rich and saturated, sunlight and blue shadows.
+```
+
+### Sunset prompt
+
+```text
+Edit ONLY time of day, lighting and weather on this exact ultra-wide 2.5:1 pixel art game background. This is an animation background. Camera completely locked, preserve every object, framing and window, exactly the original positions, dimensions and size of all details. Especially the curving train tracks, mug, both monitors, desk surface, stem and purple fruit. Keep same cat, flag, hat, chart, books and ship, no train, no people, no keyboard, no chair. Keep empty seating area. Preserve crisp, charming 16-bit Japanese anime pixel art with bold chunky stair-stepped pixel clusters, no blurring, no text overlays, absolutely no change to composition. Remove rain and moon. Turn it into a breathtaking tropical SUNSET over the harbor, sun a peach disc low just above water, radiant orange light and gilded reflections on the waves. Rose pink and coral clouds flaring against rich violet sky, warm amber streaks of sunlight spilling from the window across the room, deep indigo shadows and red gold highlights. A vivid dreamy anime evening.
+```
