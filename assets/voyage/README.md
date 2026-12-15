@@ -10,7 +10,13 @@ A panoramic video game background plate, extremely wide aspect ratio 5:1 or as w
 
 ## Project illustrations
 
-The built-in imagegen tool generated a single atlas. FFmpeg exported the four rows as individual 520 × 128 indexed PNG layers using area sampling and a 256-color palette per scene. These four committed layers are the inputs for `python3 scripts/build_projects.py`. Run it from the repository root to rebuild the linked SVGs and the heading icons. Port names are One Piece references. Each project keeps its own name, description and repository link in Markdown.
+Run `python3 scripts/build_projects.py` from the repository root to rebuild the four linked SVGs and heading icons. Each file embeds its artwork and CSS. The titles stay fixed and the browser's reduced-motion setting disables all motion. Port names are One Piece references. Each project keeps its own name, description and repository link in Markdown.
+
+`scripts/port_motion.py` builds the animated layers. VIGIL uses `viaduct.png` and the transparent `express.png` with moving wheels, linkage and steam. LifeLens uses `glass.png` with the needle drawn separately so it can turn. The built-in imagegen tool provided these layers, which FFmpeg exported as indexed PNGs. The original VIGIL and LifeLens backgrounds remain as references. Scan Notes and Field Notes use their original backgrounds with a page scan, flying birds and water ripples.
+
+## Original project atlas
+
+The built-in imagegen tool generated a single atlas. FFmpeg exported the four rows as individual 520 × 128 indexed PNG layers using area sampling and a 256-color palette per scene.
 
 ```text
 Create a production-ready square BACKGROUND ATLAS for a lavish 16-bit anime pirate RPG, composed of exactly FOUR equal thin panoramic horizontal pixel art scenes stacked vertically, edge to edge without borders. The square is divided at exactly 25%, 50% and 75% height. All four scenes are four times as wide as tall. Each scene fills its entire band. No dividers, gaps, panels or writing. Each row is an independent beautiful short cinematic scene from a One Piece inspired seafaring game. Expert hand-crafted vintage Japanese pixel art. Vivid luminous colors against inky midnight navy. True chunky square pixel clusters, crisp highlights and stair-stepped edges like a 480x480 pixel canvas scaled by nearest neighbor. No blur. Left third of EVERY strip is just shadowy atmospheric background, reserve for later typesetting. Place the prominent detailed hero subject of every strip precisely 70% from left (right-of-center), centered vertically and SMALL ENOUGH TO FIT the MIDDLE 70% OF ITS STRIP. No lettering, glyphs, text, watermark or signs.

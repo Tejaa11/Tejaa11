@@ -13,6 +13,21 @@ from voyage_art import ART, FOAM, FRUIT
 
 
 class VoyageTests(unittest.TestCase):
+    def test_project_motion_is_self_contained_and_can_be_disabled(self):
+        for name, motion in (("vigil", "cross"), ("lifelens", "find-north"),
+                             ("scan-notes", "read"), ("field-notes", "flight")):
+            with self.subTest(name=name):
+                root = ET.parse(ART / f"{name}.svg").getroot()
+                styles = "".join(node.text for node in root.findall(".//{*}style"))
+                self.assertIn(f"@keyframes {motion} ", styles)
+                self.assertIn(f"animation:{motion} ", styles)
+                self.assertIn("@media(prefers-reduced-motion:reduce){*{animation:none!important}}", styles)
+                ids = {node.get("id") for node in root.iter() if "id" in node.attrib}
+                for node in root.iter():
+                    href = node.get("href")
+                    if href and not href.startswith("data:image/png;base64,"):
+                        self.assertTrue(href.startswith("#") and href[1:] in ids, href)
+
     def test_each_project_has_a_linked_banner_and_a_text_link(self):
         readme = (ART.parents[1] / "README.md").read_text()
         for index, port in enumerate(PORTS, 1):

@@ -1,30 +1,28 @@
 """Build the README's linked port illustrations and decorative heading icons."""
-from voyage_art import ART, CREAM, FOAM, FRUIT, GOLD, HAT, SHIP, image, lettering, sprite, svg, text
+from port_motion import compass, marsh, railway, scan
+from voyage_art import ART, CREAM, FOAM, FRUIT, GOLD, HAT, SHIP, lettering, sprite, svg, text
 
 PORTS = (
-    ("vigil", "VIGIL", "WATER 7", GOLD, 603, 108),
-    ("lifelens", "LIFELENS", "REVERSE MOUNTAIN", "#ffb277", 685, 86),
-    ("scan-notes", "SCAN NOTES", "OHARA", FOAM, 614, 173),
-    ("field-notes", "FIELD NOTES", "LITTLE GARDEN", "#ffb1cb", 651, 179),
+    ("vigil", "VIGIL", "WATER 7", GOLD, railway),
+    ("lifelens", "LIFELENS", "REVERSE MOUNTAIN", "#ffb277", compass),
+    ("scan-notes", "SCAN NOTES", "OHARA", FOAM, scan),
+    ("field-notes", "FIELD NOTES", "LITTLE GARDEN", "#ffb1cb", marsh),
 )
 
 
-def project(index, name, title, port, accent, x, y):
-    body = image(name + ".png", 960, 236)
+def project(index, name, title, port, accent, scene):
+    body = scene()
     body += """
     <defs><linearGradient id="shade">
-      <stop stop-color="#020926" stop-opacity=".88"/>
+      <stop stop-color="#020926" stop-opacity=".96"/>
+      <stop offset=".29" stop-color="#020926" stop-opacity=".93"/>
       <stop offset=".41" stop-color="#020926" stop-opacity=".75"/>
       <stop offset=".59" stop-color="#020926" stop-opacity="0"/>
     </linearGradient></defs>
     <rect width="960" height="236" fill="url(#shade)"/>
     <style>
-    @keyframes shine {0%,65%,100%{opacity:0}80%{opacity:1}}
-    .shine{animation:shine 4s steps(6) infinite}
-    @media(prefers-reduced-motion:reduce){.shine{animation:none;opacity:0}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
     </style>"""
-    body += (f'<g transform="translate({x} {y})" fill="#fff9c7" class="shine">'
-             '<path d="M-16-2h12v-3h2v-12h4v12h2v3h12v4H4v3H2v12h-4V5h-2V2h-12Z"/></g>')
     body += text(40, 70, f"PORT 0{index}  /  {port}", 20, accent, extra='font-weight="bold" letter-spacing="1.4"')
     size = 7 if len(title) < 10 else 6
     body += lettering(title, 41, 103, size, "#522545")
